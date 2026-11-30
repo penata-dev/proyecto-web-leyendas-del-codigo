@@ -34,3 +34,8 @@ function destapar() {
   ps.connect(hp).connect(gs).connect(ctx.destination); ps.start(t + 0.02);
 }
 document.addEventListener('mousedown', destapar);
+
+const musica = document.getElementById('musica');
+musica.play().catch(() => {
+  document.addEventListener('click', () => musica.play(), { once: true });
+});
